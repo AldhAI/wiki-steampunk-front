@@ -1,20 +1,69 @@
+/* ==========================================================
+   ARCHIVOS DEL VAPOR — Tema Steampunk
+   ========================================================== */
+
 :root {
+  /* Paleta base */
   --bronce-envejecido: #CD7F32;
   --cobre: #B87333;
   --carbon-industrial: #36454F;
   --cuero-oscuro: #5C4033;
   --pergamino-iluminado: #E8DCC4;
+
+  /* Apoyos */
+  --bronce-brillante: #E6B067;
+  --hollin: #232D34;
+  --cuero-claro: #6A4A3A;
+  --cuero-profundo: #46312A;
+  --tinta: #2B1D14;
+  --pergamino-sombra: #CDBE9C;
+
+  --fuente-titulos: "Cinzel", Georgia, "Times New Roman", serif;
+  --fuente-cuerpo: "IM Fell English", Georgia, "Times New Roman", serif;
+
+  --sombra-metal: 0 3px 0 rgba(0, 0, 0, 0.35), 0 10px 18px rgba(0, 0, 0, 0.45);
+  --brillo-metal: inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.3);
 }
 
-* {
-  box-sizing: border-box;
-}
+/* ---------- Base ---------- */
 
 body {
-  margin: 0;
-  background-color: var(--carbon-industrial);
+  background:
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.018) 0 2px,
+      transparent 2px 7px
+    ),
+    radial-gradient(ellipse at top, #4a5d66 0%, var(--carbon-industrial) 45%, var(--hollin) 100%);
+  background-attachment: fixed;
   color: var(--pergamino-iluminado);
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--fuente-cuerpo);
+  font-size: 1.1rem;
+  line-height: 1.55;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--fuente-titulos);
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0;
+}
+
+p {
+  margin: 0 0 0.8rem;
+}
+
+button {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--bronce-brillante);
+  outline-offset: 2px;
 }
 
 .app-container {
@@ -23,58 +72,164 @@ body {
   padding: 1.5rem;
 }
 
+.contenido {
+  min-height: 60vh;
+}
+
+/* ---------- Barra de navegación ---------- */
+
 .navbar {
-  background-color: var(--cuero-oscuro);
-  border: 2px solid var(--bronce-envejecido);
-  border-radius: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
   padding: 1rem 1.5rem;
-  margin-bottom: 1.5rem;
+  margin-bottom: 2rem;
+  border: 2px solid var(--bronce-envejecido);
+  border-radius: 10px;
+  background: linear-gradient(180deg, #7a5638 0%, var(--cuero-oscuro) 40%, #3e2a20 100%);
+  box-shadow: var(--brillo-metal), var(--sombra-metal);
+}
+
+.navbar-marca {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
 }
 
 .navbar h1 {
-  margin: 0;
+  font-size: 1.5rem;
+  letter-spacing: 1px;
   color: var(--pergamino-iluminado);
-  letter-spacing: 0.5px;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.5);
 }
 
-.grid-personajes {
+.navbar-lema {
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--bronce-brillante);
+}
+
+.engranaje-marca {
+  color: var(--bronce-brillante);
+  --engranaje-hueco: #4a3226;
+  flex-shrink: 0;
+}
+
+.navbar-enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.navbar-enlace {
+  background: linear-gradient(180deg, #4d362b, #382619);
+  color: var(--pergamino-iluminado);
+  border: 1px solid var(--bronce-envejecido);
+  border-radius: 6px;
+  padding: 0.45rem 0.9rem;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.navbar-enlace:hover {
+  background: linear-gradient(180deg, #6a4a3a, #4d362b);
+  transform: translateY(-1px);
+}
+
+.navbar-enlace.activo {
+  background: linear-gradient(180deg, #f2e8d2, var(--pergamino-iluminado));
+  color: var(--tinta);
+  font-weight: bold;
+  border-color: var(--bronce-brillante);
+}
+
+/* ---------- Títulos de sección ---------- */
+
+.titulo-seccion {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 2px solid var(--cobre);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
+}
+
+.titulo-seccion h2 {
+  font-size: 1.8rem;
+  color: var(--bronce-brillante);
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.5);
+}
+
+.titulo-seccion p {
+  margin: 0.2rem 0 0;
+  font-style: italic;
+  opacity: 0.85;
+}
+
+.engranaje-titulo {
+  color: var(--bronce-envejecido);
+  flex-shrink: 0;
+  animation: girar 24s linear infinite;
+}
+
+/* ---------- Tarjetas (placas de cuero con remaches) ---------- */
+
+.grid-tarjetas {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1.2rem;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 1.4rem;
 }
 
-.tarjeta-steampunk {
-  background-color: var(--cuero-oscuro);
+.tarjeta-steampunk,
+.ficha-expediente {
+  position: relative;
+  padding: 1.5rem 1.7rem;
   border: 2px solid var(--bronce-envejecido);
   border-radius: 8px;
-  padding: 1.2rem;
+  background:
+    radial-gradient(circle at 12px 12px, var(--bronce-brillante) 0 2px, #6b4423 2px 4px, transparent 5px),
+    radial-gradient(circle at calc(100% - 12px) 12px, var(--bronce-brillante) 0 2px, #6b4423 2px 4px, transparent 5px),
+    radial-gradient(circle at 12px calc(100% - 12px), var(--bronce-brillante) 0 2px, #6b4423 2px 4px, transparent 5px),
+    radial-gradient(circle at calc(100% - 12px) calc(100% - 12px), var(--bronce-brillante) 0 2px, #6b4423 2px 4px, transparent 5px),
+    linear-gradient(160deg, var(--cuero-claro) 0%, var(--cuero-oscuro) 45%, var(--cuero-profundo) 100%);
+  box-shadow: var(--brillo-metal), var(--sombra-metal);
 }
 
-.tarjeta-steampunk h2 {
-  margin-top: 0;
-  margin-bottom: 0.25rem;
-  color: var(--bronce-envejecido);
+.tarjeta-steampunk h3 {
+  font-size: 1.3rem;
+  margin-bottom: 0.3rem;
+  color: var(--bronce-brillante);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.5);
 }
 
 .subtitulo {
   display: block;
   font-style: italic;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.8rem;
   opacity: 0.9;
 }
 
-.tags {
-  margin-top: 0.85rem;
+.etiqueta-expediente {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-family: var(--fuente-titulos);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--bronce-brillante);
 }
 
-.tag {
-  display: inline-block;
-  background-color: var(--cobre);
-  color: var(--pergamino-iluminado);
-  padding: 0.25rem 0.6rem;
-  border-radius: 4px;
-  margin-right: 0.4rem;
-  font-size: 0.85rem;
+.tarjeta-steampunk small {
+  display: block;
+  opacity: 0.85;
 }
 
 .tarjeta-interactiva {
@@ -82,56 +237,297 @@ body {
   transition: transform 0.15s ease, border-color 0.15s ease;
 }
 
-.tarjeta-interactiva:hover {
-  transform: translateY(-3px);
+.tarjeta-interactiva:hover,
+.tarjeta-interactiva:focus-visible {
+  transform: translateY(-4px);
   border-color: var(--pergamino-iluminado);
 }
 
 .ver-ficha {
   display: block;
   margin-top: 1rem;
-  font-size: 0.85rem;
-  color: var(--bronce-envejecido);
+  font-size: 0.95rem;
   font-weight: bold;
+  color: var(--bronce-brillante);
 }
 
-.ficha-expediente {
-  background-color: var(--cuero-oscuro);
-  border: 2px solid var(--bronce-envejecido);
-  border-radius: 8px;
-  padding: 1.5rem;
+/* ---------- Etiquetas ---------- */
+
+.tags {
+  margin-top: 0.85rem;
 }
 
-.ficha-encabezado {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  border-bottom: 1px solid var(--cobre);
-  padding-bottom: 1rem;
-  margin-bottom: 1.25rem;
-  gap: 1rem;
+.tag {
+  display: inline-block;
+  margin: 0 0.4rem 0.3rem 0;
+  padding: 0.15rem 0.65rem;
+  border: 1px solid var(--bronce-envejecido);
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.3);
+  color: var(--bronce-brillante);
+  font-size: 0.9rem;
 }
 
-.etiqueta-expediente {
-  font-size: 0.75rem;
-  letter-spacing: 1.5px;
-  color: var(--bronce-envejecido);
-  font-weight: bold;
-}
+/* ---------- Botones y enlaces ---------- */
 
 .btn-steampunk {
-  background-color: var(--cobre);
-  color: var(--pergamino-iluminado);
-  border: 1px solid var(--bronce-envejecido);
-  padding: 0.5rem 1rem;
+  padding: 0.55rem 1.1rem;
+  border: 1px solid var(--bronce-brillante);
   border-radius: 6px;
-  cursor: pointer;
-  font-family: inherit;
+  background: linear-gradient(180deg, #c98542, #8c5424);
+  color: var(--pergamino-iluminado);
   font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.5);
+  box-shadow: var(--brillo-metal), 0 2px 0 rgba(0, 0, 0, 0.4);
+  transition: filter 0.15s ease, transform 0.15s ease;
 }
 
 .btn-steampunk:hover {
-  background-color: var(--bronce-envejecido);
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+}
+
+.btn-steampunk:active {
+  transform: translateY(1px);
+}
+
+.enlace-personaje {
+  display: block;
+  margin-top: 0.5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--bronce-brillante);
+  font-size: 1rem;
+  font-weight: bold;
+  text-align: left;
+  cursor: pointer;
+}
+
+.enlace-personaje:hover {
+  text-decoration: underline;
+}
+
+.enlace-tinta {
+  color: #6b2d14;
+}
+
+.lista-enlaces {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.subtitulo-lista {
+  margin: 1rem 0 0.2rem;
+  padding-top: 0.6rem;
+  border-top: 1px dashed var(--cobre);
+  font-size: 0.95rem;
+  letter-spacing: 1px;
+  color: var(--bronce-brillante);
+}
+
+/* ---------- Filtros ---------- */
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.4rem;
+}
+
+.filtro {
+  padding: 0.35rem 0.85rem;
+  border: 1px solid var(--bronce-envejecido);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.3);
+  color: var(--pergamino-iluminado);
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.filtro:hover {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.filtro.activo {
+  background: var(--pergamino-iluminado);
+  color: var(--tinta);
+  font-weight: bold;
+}
+
+/* ---------- Inicio ---------- */
+
+.inicio-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 3rem 2rem;
+  margin-bottom: 1.6rem;
+  text-align: center;
+  border: 2px solid var(--bronce-envejecido);
+  border-radius: 10px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(230, 176, 103, 0.22), transparent 65%),
+    linear-gradient(160deg, var(--cuero-claro), var(--cuero-profundo));
+  box-shadow: var(--brillo-metal), var(--sombra-metal);
+}
+
+.inicio-hero > *:not(.engranaje-decor) {
+  position: relative;
+  z-index: 1;
+}
+
+.inicio-hero h2 {
+  max-width: 640px;
+  margin: 0.4rem auto 1rem;
+  font-size: 2.3rem;
+  color: var(--pergamino-iluminado);
+  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.5);
+}
+
+.inicio-hero p {
+  max-width: 600px;
+  margin: 0 auto 1.4rem;
+  font-size: 1.2rem;
+}
+
+.engranaje-decor {
+  position: absolute;
+  color: var(--bronce-envejecido);
+  --engranaje-hueco: #4d362b;
+  opacity: 0.22;
+  pointer-events: none;
+}
+
+.decor-izquierda {
+  left: -40px;
+  bottom: -50px;
+}
+
+.decor-derecha {
+  right: -20px;
+  top: -30px;
+}
+
+.engranaje-giratorio {
+  animation: girar 40s linear infinite;
+}
+
+.engranaje-giratorio-inverso {
+  animation: girar 28s linear infinite reverse;
+}
+
+.estadisticas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1rem;
+  margin: 0 0 1.6rem;
+  padding: 0;
+  list-style: none;
+}
+
+.estadistica {
+  display: block;
+  width: 100%;
+  padding: 1rem;
+  border: 2px solid var(--bronce-envejecido);
+  border-radius: 8px;
+  background: linear-gradient(180deg, #4d362b, #382619);
+  color: var(--pergamino-iluminado);
+  text-align: center;
+  cursor: pointer;
+  box-shadow: var(--brillo-metal), 0 3px 0 rgba(0, 0, 0, 0.4);
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.estadistica:hover {
+  transform: translateY(-3px);
+  border-color: var(--pergamino-iluminado);
+}
+
+.estadistica-numero {
+  display: block;
+  font-family: var(--fuente-titulos);
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--bronce-brillante);
+}
+
+.estadistica-etiqueta {
+  letter-spacing: 1px;
+}
+
+.destacado .btn-steampunk {
+  margin-top: 0.5rem;
+}
+
+/* ---------- Documentos (pergamino) ---------- */
+
+.documento-pergamino {
+  position: relative;
+  padding: 1.6rem 1.6rem 1.4rem;
+  border: 1px solid #b9a67f;
+  border-radius: 3px 12px 4px 14px;
+  background:
+    radial-gradient(ellipse at 20% 8%, rgba(255, 255, 255, 0.4), transparent 55%),
+    radial-gradient(ellipse at 90% 100%, rgba(120, 80, 30, 0.28), transparent 55%),
+    var(--pergamino-iluminado);
+  color: var(--tinta);
+  box-shadow:
+    inset 0 0 40px rgba(139, 94, 40, 0.35),
+    0 6px 14px rgba(0, 0, 0, 0.45);
+}
+
+.documento-pergamino::after {
+  content: "";
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #b5412f, #7a2318 70%);
+  box-shadow: inset 0 0 0 4px rgba(0, 0, 0, 0.12), 0 2px 3px rgba(0, 0, 0, 0.4);
+}
+
+.documento-pergamino h3 {
+  margin: 0.2rem 2rem 0.6rem 0;
+  font-size: 1.25rem;
+  color: #4a2410;
+}
+
+.documento-fecha {
+  display: block;
+  font-family: var(--fuente-titulos);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #6b2d14;
+}
+
+/* ---------- Ficha de expediente ---------- */
+
+.ficha-encabezado {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--cobre);
+}
+
+.ficha-encabezado h2 {
+  font-size: 1.9rem;
+  color: var(--bronce-brillante);
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.5);
+}
+
+.ficha-encabezado .subtitulo {
+  margin: 0.2rem 0 0;
 }
 
 .ficha-cuerpo {
@@ -140,25 +536,40 @@ body {
   gap: 1.5rem;
 }
 
-.avatar-iniciales {
+.ficha-avatar img {
+  display: block;
   width: 100%;
-  height: 180px;
-  background-color: var(--carbon-industrial);
+  margin-bottom: 0.75rem;
   border: 2px solid var(--bronce-envejecido);
   border-radius: 6px;
+}
+
+.avatar-iniciales {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 3rem;
-  color: var(--bronce-envejecido);
+  height: 180px;
   margin-bottom: 0.75rem;
+  border: 2px solid var(--bronce-envejecido);
+  border-radius: 6px;
+  background: radial-gradient(circle at 50% 40%, #4a5d66, var(--hollin));
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5);
+  font-family: var(--fuente-titulos);
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--bronce-brillante);
+}
+
+.dato-clave {
+  margin: 0.5rem 0;
 }
 
 .ficha-detalles h3 {
-  color: var(--bronce-envejecido);
-  border-bottom: 1px dashed var(--cobre);
+  margin-top: 1.4rem;
   padding-bottom: 0.3rem;
-  margin-top: 1.2rem;
+  border-bottom: 1px dashed var(--cobre);
+  font-size: 1.1rem;
+  color: var(--bronce-brillante);
 }
 
 .ficha-detalles h3:first-child {
@@ -167,11 +578,102 @@ body {
 
 .lista-expediente {
   padding-left: 1.2rem;
-  line-height: 1.5;
+  line-height: 1.6;
 }
 
+/* ---------- Acerca de ---------- */
+
+.texto-largo {
+  max-width: 760px;
+}
+
+.texto-largo h3 {
+  margin-top: 1.2rem;
+}
+
+.texto-largo h3:first-child {
+  margin-top: 0;
+}
+
+/* ---------- Estados ---------- */
+
+.texto-tenue {
+  opacity: 0.7;
+  font-style: italic;
+}
+
+.cargando {
+  padding: 3rem 0;
+  text-align: center;
+  font-style: italic;
+  font-size: 1.2rem;
+}
+
+.error {
+  margin-bottom: 1rem;
+  padding: 0.8rem 1rem;
+  border-left: 5px solid #c0392b;
+  border-radius: 4px;
+  background: rgba(192, 57, 43, 0.2);
+}
+
+.pie {
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  border-top: 2px solid var(--cobre);
+  text-align: center;
+  font-size: 0.95rem;
+  font-style: italic;
+  opacity: 0.8;
+}
+
+/* ---------- Animación ---------- */
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .engranaje-titulo,
+  .engranaje-giratorio,
+  .engranaje-giratorio-inverso {
+    animation: none;
+  }
+
+  .tarjeta-interactiva,
+  .navbar-enlace,
+  .estadistica,
+  .btn-steampunk {
+    transition: none;
+  }
+}
+
+/* ---------- Responsive ---------- */
+
 @media (max-width: 700px) {
+  .app-container {
+    padding: 1rem;
+  }
+
+  .navbar {
+    padding: 0.9rem 1rem;
+  }
+
+  .inicio-hero {
+    padding: 2rem 1.2rem;
+  }
+
+  .inicio-hero h2 {
+    font-size: 1.7rem;
+  }
+
   .ficha-cuerpo {
     grid-template-columns: 1fr;
+  }
+
+  .ficha-encabezado {
+    flex-direction: column;
   }
 }
