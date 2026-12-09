@@ -678,12 +678,11 @@ button {
   }
 }
 
-.navbar-flex {
+/* Estilos del formulario de registro de personajes */
+.barra-accion-seccion {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 1rem;
+  justify-content: flex-end;
+  margin-bottom: 1.25rem;
 }
 
 .error-alerta {
@@ -766,13 +765,4 @@ button {
   color: #1f1712;
   padding: 0.65rem 1.4rem;
   font-size: 1rem;
-}
-
-.ficha-avatar img {
-  width: 100%;
-  height: 180px;
-  object-fit: cover;
-  border: 2px solid var(--bronce-envejecido);
-  border-radius: 6px;
-  margin-bottom: 0.75rem;
 }
