@@ -2,73 +2,63 @@ import { useEffect, useState } from "react";
 import {
   obtenerPersonajes,
   obtenerArtefactos,
-  obtenerDocumentos,
-  obtenerUbicaciones
+  obtenerDocumentos
 } from "./services/api";
-import { Navbar } from "./components/Navbar";
-import { Inicio } from "./components/Inicio";
 import { FichaPersonaje } from "./components/FichaPersonaje";
-import { TituloSeccion } from "./components/TituloSeccion";
-import { VistaArtefactos } from "./components/VistaArtefactos";
-import { VistaDocumentos } from "./components/VistaDocumentos";
-import { VistaUbicaciones } from "./components/VistaUbicaciones";
-import { AcercaDe } from "./components/AcercaDe";
+import { FormularioPersonaje } from "./components/FormularioPersonaje";
 import "./App.css";
 
 function App() {
-  const [seccion, setSeccion] = useState("inicio");
   const [personajes, setPersonajes] = useState([]);
   const [artefactos, setArtefactos] = useState([]);
   const [documentos, setDocumentos] = useState([]);
-  const [ubicaciones, setUbicaciones] = useState([]);
   const [personajeActivo, setPersonajeActivo] = useState(null);
-  const [cargando, setCargando] = useState(true);
+  const [mostrarFormulario, setMostrarFormulario] = useState(false);
   const [error, setError] = useState(null);
 
   useEffect(() => {
     Promise.all([
       obtenerPersonajes(),
       obtenerArtefactos(),
-      obtenerDocumentos(),
-      obtenerUbicaciones()
+      obtenerDocumentos()
     ])
-      .then(
-        ([listaPersonajes, listaArtefactos, listaDocumentos, listaUbicaciones]) => {
-          setPersonajes(listaPersonajes);
-          setArtefactos(listaArtefactos);
-          setDocumentos(listaDocumentos);
-          setUbicaciones(listaUbicaciones);
-        }
-      )
-      .catch((err) => setError(err.message))
-      .finally(() => setCargando(false));
+      .then(([listaPersonajes, listaArtefactos, listaDocumentos]) => {
+        setPersonajes(listaPersonajes);
+        setArtefactos(listaArtefactos);
+        setDocumentos(listaDocumentos);
+      })
+      .catch((err) => setError(err.message));
   }, []);
 
-  const irArriba = () => window.scrollTo({ top: 0, behavior: "smooth" });
-
-  const cambiarSeccion = (id) => {
-    setPersonajeActivo(null);
-    setSeccion(id);
-    irArriba();
+  const manejarNuevoPersonaje = (personajeCreado) => {
+    setPersonajes((prev) => [...prev, personajeCreado]);
+    setMostrarFormulario(false);
   };
 
-  const abrirPersonaje = (personaje) => {
-    setPersonajeActivo(personaje);
-    setSeccion("personajes");
-    irArriba();
-  };
+  return (
+    <div className="app-container">
+      <header className="navbar navbar-flex">
+        <h1>Archivos del Vapor — Wiki Steampunk</h1>
+        <button
+          className="btn-steampunk"
+          onClick={() => {
+            setPersonajeActivo(null);
+            setMostrarFormulario((prev) => !prev);
+          }}
+        >
+          {mostrarFormulario ? "← Ver Catálogo" : "+ Registrar Personaje"}
+        </button>
+      </header>
 
-  const abrirConTeclado = (evento, personaje) => {
-    if (evento.key === "Enter" || evento.key === " ") {
-      evento.preventDefault();
-      abrirPersonaje(personaje);
-    }
-  };
+      <main className="contenido">
+        {error && <p className="error-alerta">{error}</p>}
 
-  const renderSeccion = () => {
-    switch (seccion) {
-      case "personajes":
-        return personajeActivo ? (
+        {mostrarFormulario ? (
+          <FormularioPersonaje
+            onPersonajeCreado={manejarNuevoPersonaje}
+            onCancelar={() => setMostrarFormulario(false)}
+          />
+        ) : personajeActivo ? (
           <FichaPersonaje
             personaje={personajeActivo}
             artefactos={artefactos}
@@ -76,94 +66,32 @@ function App() {
             onCerrar={() => setPersonajeActivo(null)}
           />
         ) : (
-          <section>
-            <TituloSeccion
-              titulo="Personajes"
-              subtitulo="Selecciona un expediente para ver su ficha completa."
-            />
-            <div className="grid-tarjetas">
-              {personajes.map((p) => (
-                <article
-                  key={p.id}
-                  className="tarjeta-steampunk tarjeta-interactiva"
-                  role="button"
-                  tabIndex={0}
-                  onClick={() => abrirPersonaje(p)}
-                  onKeyDown={(e) => abrirConTeclado(e, p)}
-                >
-                  <h3>{p.nombre}</h3>
-                  <span className="subtitulo">{p.titulo}</span>
-                  <p>{p.biografia}</p>
-                  {p.ubicacion && <small>Ubicación: {p.ubicacion.nombre}</small>}
-                  <div className="tags">
-                    {p.tags?.map((tag) => (
-                      <span key={tag.id} className="tag">
-                        {tag.nombre}
-                      </span>
-                    ))}
-                  </div>
-                  <span className="ver-ficha">Abrir expediente →</span>
-                </article>
-              ))}
-            </div>
+          <section className="grid-personajes">
+            {personajes.map((p) => (
+              <article
+                key={p.id}
+                className="tarjeta-steampunk tarjeta-interactiva"
+                onClick={() => setPersonajeActivo(p)}
+              >
+                <h2>{p.nombre}</h2>
+                <span className="subtitulo">{p.titulo}</span>
+                <p>{p.biografia}</p>
+                {p.ubicacion && (
+                  <small>Ubicación: {p.ubicacion.nombre}</small>
+                )}
+                <div className="tags">
+                  {p.tags?.map((tag) => (
+                    <span key={tag.id} className="tag">
+                      {tag.nombre}
+                    </span>
+                  ))}
+                </div>
+                <span className="ver-ficha">Abrir expediente →</span>
+              </article>
+            ))}
           </section>
-        );
-      case "artefactos":
-        return (
-          <VistaArtefactos
-            artefactos={artefactos}
-            personajes={personajes}
-            onAbrirPersonaje={abrirPersonaje}
-          />
-        );
-      case "documentos":
-        return (
-          <VistaDocumentos
-            documentos={documentos}
-            personajes={personajes}
-            onAbrirPersonaje={abrirPersonaje}
-          />
-        );
-      case "ubicaciones":
-        return (
-          <VistaUbicaciones
-            ubicaciones={ubicaciones}
-            personajes={personajes}
-            onAbrirPersonaje={abrirPersonaje}
-          />
-        );
-      case "acerca":
-        return <AcercaDe />;
-      default:
-        return (
-          <Inicio
-            personajes={personajes}
-            artefactos={artefactos}
-            documentos={documentos}
-            ubicaciones={ubicaciones}
-            onNavegar={cambiarSeccion}
-            onAbrirPersonaje={abrirPersonaje}
-          />
-        );
-    }
-  };
-
-  return (
-    <div className="app-container">
-      <Navbar seccionActiva={seccion} onCambiar={cambiarSeccion} />
-
-      <main className="contenido">
-        {error && <p className="error">{error}</p>}
-        {cargando ? (
-          <p className="cargando">Cargando archivos…</p>
-        ) : (
-          renderSeccion()
         )}
       </main>
-
-      <footer className="pie">
-        Archivos del Vapor · Wiki Steampunk
-      </footer>
     </div>
   );
 }
